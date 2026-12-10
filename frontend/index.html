@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EdgeWatch | PPG Engineering</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="brand">PPG <span>ENGINEERING LAB</span></div><div class="tag">SECURE EDGE TELEMETRY</div></header>
+<main><section class="hero"><div><p class="eyebrow">OPERATIONS CONSOLE</p><h1>EdgeWatch</h1><p>Telemetry monitoring and guardrailed diagnostics.</p></div><div id="health" class="status">Checking service…</div></section>
+<section class="stats" id="stats"></section>
+<section class="panel"><div class="panel-head"><h2>Telemetry events</h2><button onclick="loadEvents()">Refresh</button></div>
+<div class="filters"><input id="device" placeholder="Device ID"><select id="severity"><option value="">All severities</option><option>INFO</option><option>WARNING</option><option>ERROR</option><option>CRITICAL</option></select><button onclick="loadEvents()">Apply filters</button></div>
+<div class="table-wrap"><table><thead><tr><th>Event ID</th><th>Device</th><th>Subsystem</th><th>Severity</th><th>Message</th><th>Action</th></tr></thead><tbody id="events"></tbody></table></div></section>
+<section class="panel"><h2>AI diagnostics</h2><p class="muted">Read-only analysis. Retrieved log content is treated as untrusted data.</p>
+<div class="query"><input id="question" value="What could explain the recent critical events?"><button onclick="diagnose()">Run diagnostics</button></div><pre id="diagnostic">Submit a question to inspect the current telemetry.</pre></section>
+<section class="panel"><h2>Dead-letter records</h2><p class="muted">Rejected rows are recorded in dead_letter.jsonl on the server.</p><p id="deadletter">Loading rejection count…</p></section></main>
+<footer>PPG Engineering Lab · EdgeWatch demonstration</footer><script src="/app.js"></script></body></html>
